@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lovely Bubbly</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/icon.svg" alt="" width="40" height="40">
+        <div>
+          <h1>Lovely Bubbly</h1>
+          <p>Keeps r/accelerate about excitement and wonder. A decision model reads each post and flags negative or smug ones.</p>
+        </div>
+      </header>
+
+      <label class="toggle-row">
+        <span><strong>Filter posts</strong><small id="hiddenToday">Flagged today: 0</small></span>
+        <input id="enabled" type="checkbox">
+      </label>
+
+      <fieldset class="field">
+        <legend>Flag posts that are</legend>
+        <label class="check"><input id="hideDoom" type="checkbox"> Negative: pessimistic, cynical, complaining</label>
+        <label class="check"><input id="hideAntis" type="checkbox"> Smug, or about antis, doomers or decels (even mocking them)</label>
+      </fieldset>
+
+      <label class="field" for="provider">
+        <span>Model provider</span>
+        <select id="provider"></select>
+      </label>
+
+      <label class="field" for="modelChoice">
+        <span>Decision model</span>
+        <select id="modelChoice"></select>
+        <input id="modelCustom" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Model id, e.g. d1:latest" hidden>
+      </label>
+
+      <label class="field" for="apiKey">
+        <span id="keyLabel">API key</span>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Paste key to save or replace">
+        <small id="keyStatus">No key saved yet.</small>
+      </label>
+
+      <label class="field" for="threshold">
+        <span>Flag when the model is this sure</span>
+        <div class="range-row">
+          <input id="threshold" type="range" min="0.5" max="0.99" step="0.01">
+          <output id="thresholdValue" for="threshold">70%</output>
+        </div>
+        <small>Lower flags more. Clear cases score above 90%.</small>
+      </label>
+
+      <label class="field" for="hideMode">
+        <span>Flagged posts</span>
+        <select id="hideMode">
+          <option value="remove">Remove completely</option>
+          <option value="stub">Hide, leaving a small line with Show</option>
+          <option value="tag">Tag only: mark it, don't hide</option>
+        </select>
+      </label>
+
+      <label class="field" for="subreddits">
+        <span>Subreddits to filter</span>
+        <input id="subreddits" type="text" autocomplete="off" autocapitalize="none" placeholder="accelerate">
+        <small>Separate several with commas.</small>
+      </label>
+
+      <label class="field" for="dailyLimit">
+        <span>Daily token cap</span>
+        <input id="dailyLimit" type="number" min="5000" max="2000000" step="5000">
+        <small id="usage">Today: loading…</small>
+      </label>
+
+      <button id="save" class="primary" type="button">Save settings</button>
+      <button id="forgetKey" class="quiet" type="button">Forget key</button>
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <section>
+        <h2>Recently flagged</h2>
+        <ol id="recent"><li class="empty">Nothing flagged yet.</li></ol>
+      </section>
+
+      <footer>
+        Post titles and the start of their text, from the chosen subreddits, are sent to the
+        provider you pick (OpenRouter, TypeSafe or Liquid AI) for scoring, using your key and account. The key, settings, and a cache of scores stay in this
+        browser and are not synced. Nothing else is collected or sent anywhere.
+      </footer>
+    </main>
+    <script src="question.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

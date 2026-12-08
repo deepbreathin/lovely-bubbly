@@ -1,0 +1,45 @@
+[data-doom-hidden="true"] {
+  display: none !important;
+}
+
+.doom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: 13px/1.3 system-ui, sans-serif;
+  color: #7c7c83;
+  background: rgba(127, 127, 140, 0.08);
+}
+
+.doom-marker button {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  color: inherit;
+  background: rgba(127, 127, 140, 0.16);
+  cursor: pointer;
+}
+
+/* Tag mode: a loud banner, and the flagged post itself outlined, so it's easy to spot. */
+.doom-tag {
+  justify-content: flex-start;
+  margin: 12px 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px 10px 0 0;
+  font: 700 14px/1.3 system-ui, sans-serif;
+  color: #fff;
+  background: #ff5a1f;
+}
+
+[data-doom-mode="tag"] {
+  outline: 4px solid #ff5a1f !important;
+  outline-offset: -4px;
+  border-radius: 0 0 10px 10px;
+  margin: 0 8px 12px !important;
+  background: rgba(255, 90, 31, 0.08) !important;
+}

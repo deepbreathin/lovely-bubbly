@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+  --accent: #ff6a1a;
+  --muted: #8a8a93;
+  --line: rgba(127, 127, 140, 0.25);
+}
+
+body {
+  margin: 0;
+  min-width: 300px;
+  font: 15px/1.4 system-ui, -apple-system, sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+h1 { margin: 0; font-size: 18px; }
+h2 { margin: 0 0 6px; font-size: 15px; }
+header p, small, footer { color: var(--muted); }
+header p { margin: 2px 0 0; font-size: 13px; }
+small { display: block; font-size: 12px; margin-top: 4px; }
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.toggle-row input { width: 22px; height: 22px; accent-color: var(--accent); }
+.field { display: grid; gap: 6px; }
+.field > span { font-weight: 600; }
+
+input[type="password"], input[type="text"], input[type="number"], select {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.range-row { display: flex; gap: 10px; align-items: center; }
+.range-row input { flex: 1; accent-color: var(--accent); }
+output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+
+button {
+  font: inherit;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+}
+
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.quiet { color: var(--muted); }
+#status { margin: 0; min-height: 1.2em; color: #2e9b55; }
+#status.error { color: #d23c3c; }
+
+ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13px; }
+ol a { color: inherit; }
+li.empty { list-style: none; margin-left: -20px; color: var(--muted); }
+footer { font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+fieldset.field { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0; }
+fieldset legend { font-weight: 600; padding: 0 4px; }
+.check { display: flex; gap: 10px; align-items: center; padding: 4px 0; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.reason { color: var(--muted); }
+
+/* Long option labels must not widen the page past a phone screen. */
+input[type="password"], input[type="text"], input[type="number"], select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <link rel="stylesheet" href="popup.css">
+  <title>Popup test</title>
+</head>
+<body>
+  <script src="test/shim.js"></script>
+  <script>
+    testStore.recentHidden = [
+      { id: "t3_a2", title: "We are sleepwalking into mass unemployment and nobody in power cares", probability: 0.98, url: "https://www.reddit.com/r/accelerate/comments/a2/x/" },
+      { id: "t3_o1", title: "LLMs have hit a wall. Scaling is over.", probability: 0.98, reason: "doom", url: "" },
+      { id: "t3_a5", title: "The antis over at r/ArtistHate are melting down again lol", probability: 0.95, reason: "antis", url: "" }
+    ];
+    testStore.hiddenToday = { date: new Date().toLocaleDateString("en-CA"), count: 2 };
+    fetch("popup.html").then((r) => r.text()).then((html) => {
+      document.body.insertAdjacentHTML("beforeend", new DOMParser().parseFromString(html, "text/html").body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, ""));
+      const question = document.createElement("script");
+      question.src = "question.js";
+      question.onload = () => {
+        const script = document.createElement("script");
+        script.src = "popup.js";
+        document.body.append(script);
+      };
+      document.body.append(question);
+    });
+  </script>
+</body>
+</html>

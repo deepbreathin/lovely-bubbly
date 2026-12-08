@@ -1,0 +1,60 @@
+{
+  "manifest_version": 2,
+  "name": "Lovely Bubbly",
+  "version": "0.4.0",
+  "description": "Keeps r/accelerate about excitement and wonder: flags or hides negative and smug posts. Bring your own OpenRouter, TypeSafe or Liquid AI key.",
+  "permissions": [
+    "storage",
+    "https://api.typesafe.ai/*",
+    "https://api.liquid.ai/*",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "scripts": [
+      "question.js",
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.reddit.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Lovely Bubbly",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": false
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon.svg",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lovely-bubbly@deepbreathin",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "120.0"
+    }
+  }
+}

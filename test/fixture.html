@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture: Reddit markup</title>
+  <link rel="stylesheet" href="../content.css">
+  <style>
+    body { font: 15px system-ui; margin: 0; padding: 8px; }
+    shreddit-post, .thing { display: block; padding: 12px; margin: 6px 0; border: 1px solid #ccc; border-radius: 8px; }
+    .sub { color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h3>New / mobile Reddit layout</h3>
+  <div id="feed">
+    <article><shreddit-post id="t3_a1" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a1/x/" post-title="Gemini 4 just topped every benchmark, this is insane"><span class="sub">r/accelerate</span><div slot="title">Gemini 4 just topped every benchmark, this is insane</div></shreddit-post></article><hr>
+    <article><shreddit-post id="t3_a2" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a2/x/" post-title="We are sleepwalking into mass unemployment and nobody in power cares"><span class="sub">r/accelerate</span><div slot="title">We are sleepwalking into mass unemployment and nobody in power cares</div></shreddit-post></article><hr>
+    <article><shreddit-post id="t3_a3" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a3/x/" post-title="Survey: 60% of Americans worry about AI taking jobs"><span class="sub">r/accelerate</span><div slot="title">Survey: 60% of Americans worry about AI taking jobs</div></shreddit-post></article><hr>
+    <article><shreddit-post id="t3_a5" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a5/x/" post-title="The antis over at r/ArtistHate are melting down again lol"><span class="sub">r/accelerate (about antis)</span><div slot="title">The antis over at r/ArtistHate are melting down again lol</div></shreddit-post></article><hr>
+    <article><shreddit-post id="t3_a6" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a6/x/" post-title="Told you so. Every 'AI is a fad' guy is real quiet now"><span class="sub">r/accelerate (smug)</span><div slot="title">Told you so. Every 'AI is a fad' guy is real quiet now</div></shreddit-post></article><hr>
+    <article><shreddit-post id="t3_a7" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a7/x/" post-title="Thoughts on the new jobs report?"><span class="sub">r/accelerate (negative body)</span><div slot="title">Thoughts on the new jobs report?</div><div slot="text-body">Honestly it's grim. Entry-level hiring is collapsing and AI is the obvious cause.</div></shreddit-post></article><hr>
+    <article><shreddit-post id="t3_s1" subreddit-prefixed-name="r/singularity" permalink="/r/singularity/comments/s1/x/" post-title="The AI bubble is about to pop and it's going to be ugly"><span class="sub">r/singularity (other sub, must stay)</span><div slot="title">The AI bubble is about to pop and it's going to be ugly</div></shreddit-post></article><hr>
+  </div>
+
+  <h3>Old Reddit layout</h3>
+  <div id="siteTable">
+    <div class="thing link" data-fullname="t3_o1" data-subreddit="accelerate" data-permalink="/r/accelerate/comments/o1/x/"><a class="title" href="#">LLMs have hit a wall. Scaling is over.</a></div>
+    <div class="thing link" data-fullname="t3_o2" data-subreddit="accelerate" data-permalink="/r/accelerate/comments/o2/x/"><a class="title" href="#">Robotaxis now cover 40% of San Francisco</a></div>
+  </div>
+
+  <script src="shim.js"></script>
+  <script src="../question.js"></script>
+  <script src="../background.js"></script>
+  <script src="../content.js"></script>
+  <script>
+    // Infinite scroll: a doom post from the same text arrives later and should reuse the cache.
+    setTimeout(() => {
+      document.querySelector("#feed").insertAdjacentHTML("beforeend",
+        '<article><shreddit-post id="t3_a4" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/a4/x/" post-title="We are sleepwalking into mass unemployment and nobody in power cares"><span class="sub">r/accelerate (late, repeat)</span><div slot="title">repeat</div></shreddit-post></article><hr>');
+    }, 1200);
+  </script>
+</body>
+</html>
