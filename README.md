@@ -46,6 +46,10 @@ was a neutral news title about a survey showing people worry about AI and jobs.
 
 ## Set up (2 minutes)
 
+> **Don't want to trust my build?** Hand [BUILD-IT-YOURSELF.md](BUILD-IT-YOURSELF.md) to
+> your own AI. It's the full spec, including the exact questions, and your AI can build
+> its own copy from scratch, which you can read before installing.
+
 1. Get an [OpenRouter](https://openrouter.ai/settings/keys) key and add a few dollars
    of credit. This is the default provider; TypeSafe and Liquid AI keys work too.
 2. Download the latest build from [Releases](https://github.com/deepbreathin/lovely-bubbly/releases/latest).
