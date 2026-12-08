@@ -67,11 +67,12 @@
     window.jevRequests.push({ url: String(url), model: body.model, questions: Object.keys(body.questions), posts: body.state.posts });
     const answers = Object.fromEntries(Object.keys(body.questions).map((id) => {
       const [, kind, index] = id.match(/^(doom|antis)(\d+)$/);
-      return [id, { noul: (scores[titles[index]] || [0.05, 0.03])[kind === "doom" ? 0 : 1] }];
+      return [id, { noul: ((window.demoScores || scores)[titles[index]] || [0.05, 0.03])[kind === "doom" ? 0 : 1] }];
     }));
     return new Response(JSON.stringify({ answers, usage: { input_tokens: 280 * Object.keys(answers).length } }), { status: 200 });
   };
 
   window.testStore = store;
-  store.apiKey = "test-placeholder"; // the 0.1 single-key format, to test migration
+  if (window.demoSettings) Object.assign(store, window.demoSettings); // demo pages: chosen settings
+  else store.apiKey = "test-placeholder"; // the 0.1 single-key format, to test migration
 })();

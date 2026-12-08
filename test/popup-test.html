@@ -8,14 +8,26 @@
   <title>Popup test</title>
 </head>
 <body>
+  <script>
+    // ?demo=1: the settings a new user would pick, for the README screenshot.
+    if (new URLSearchParams(location.search).get("demo")) {
+      window.demoSettings = { provider: "openrouter", model: "liquid/d1.2", apiKeys: { openrouter: "demo" }, hideMode: "tag" };
+    }
+  </script>
   <script src="test/shim.js"></script>
   <script>
-    testStore.recentHidden = [
+    testStore.recentHidden = window.demoSettings ? [
+      { id: "t3_demo1", title: "Told you so. Every \"AI is a fad\" guy is real quiet now", probability: 0.99, reason: "antis", url: "" },
+      { id: "t3_demo3", title: "The AI bubble is about to pop and it's going to be ugly", probability: 0.99, reason: "doom", url: "" },
+      { id: "t3_demo5", title: "The anti-AI crowd on Twitter is melting down again lol", probability: 0.98, reason: "antis", url: "" },
+      { id: "t3_demo7", title: "Am I the only one who feels depressed about where AI is taking us?", probability: 0.93, reason: "doom", url: "" }
+    ] : [
       { id: "t3_a2", title: "We are sleepwalking into mass unemployment and nobody in power cares", probability: 0.98, url: "https://www.reddit.com/r/accelerate/comments/a2/x/" },
       { id: "t3_o1", title: "LLMs have hit a wall. Scaling is over.", probability: 0.98, reason: "doom", url: "" },
       { id: "t3_a5", title: "The antis over at r/ArtistHate are melting down again lol", probability: 0.95, reason: "antis", url: "" }
     ];
-    testStore.hiddenToday = { date: new Date().toLocaleDateString("en-CA"), count: 2 };
+    testStore.hiddenToday = { date: new Date().toLocaleDateString("en-CA"), count: window.demoSettings ? 5 : 2 };
+    if (window.demoSettings) testStore.dailyUsage = { date: new Date().toLocaleDateString("en-CA"), inputTokens: 6363, cost: 0.000127 };
     fetch("popup.html").then((r) => r.text()).then((html) => {
       document.body.insertAdjacentHTML("beforeend", new DOMParser().parseFromString(html, "text/html").body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, ""));
       const question = document.createElement("script");

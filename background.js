@@ -136,11 +136,29 @@ async function classify(message) {
     if (usage.inputTokens >= limit) {
       return { ...finish(), ok: false, error: `Daily token cap reached (${usage.inputTokens.toLocaleString()} / ${limit.toLocaleString()}).` };
     }
-    const response = await callModel(provider, apiKey, buildRequest(posts, pairs, model));
-    pairs.forEach(({ titleIndex, kind }, index) => {
-      const probability = response.answers?.[`${kind}${titleIndex}`]?.noul;
-      if (Number.isFinite(probability)) cache[pairKeys[index]] = probability;
-    });
+    // One request per post, sent in parallel. When several posts share one request, the
+    // model's judgement of one bleeds into its neighbours (tested with d1.2: happy posts
+    // batched with smug ones scored 0.7-0.8 "smug", 0.01 alone). Cost is the same either way.
+    const results = await Promise.allSettled(posts.map((post, titleIndex) => {
+      const own = pairs.map((pair, index) => ({ ...pair, index })).filter((pair) => pair.titleIndex === titleIndex);
+      return callModel(provider, apiKey, buildRequest([post], own.map(({ kind }) => ({ titleIndex: 0, kind })), model))
+        .then((response) => {
+          for (const { kind, index } of own) {
+            const probability = response.answers?.[`${kind}0`]?.noul;
+            if (Number.isFinite(probability)) cache[pairKeys[index]] = probability;
+          }
+          return response.usage || {};
+        });
+    }));
+    const failures = results.filter((result) => result.status === "rejected");
+    if (failures.length === results.length) throw failures[0].reason;
+    const used = results.filter((result) => result.status === "fulfilled").map((result) => result.value);
+    const response = {
+      usage: {
+        input_tokens: used.reduce((sum, item) => sum + (Number(item.input_tokens) || 0), 0),
+        cost: used.reduce((sum, item) => sum + (Number(item.cost) || 0), 0)
+      }
+    };
     const keys = Object.keys(cache);
     const wanted = new Set(Array.from(itemKeys.values(), Object.values).flat());
     // Trim oldest entries, never the ones this batch needs.

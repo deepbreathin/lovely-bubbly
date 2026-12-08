@@ -60,19 +60,21 @@ const cases = [
   let tokens = 0;
   let cost = 0;
   const started = Date.now();
-  for (let start = 0; start < cases.length; start += 10) {
-    const titles = cases.slice(start, start + 10).map(([title, , , body]) => ({ title, body }));
-    const pairs = titles.flatMap((_, titleIndex) => [{ titleIndex, kind: "doom" }, { titleIndex, kind: "antis" }]);
+  // One post per request, like the extension: batching lets posts influence each other's scores.
+  const pairs = [{ titleIndex: 0, kind: "doom" }, { titleIndex: 0, kind: "antis" }];
+  const answers = await Promise.all(cases.map(async ([title, , , body]) => {
     const response = await fetch(provider.endpoint, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify(buildRequest(titles, pairs, model))
+      body: JSON.stringify(buildRequest([{ title, body }], pairs, model))
     });
     if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
-    const json = await response.json();
+    return response.json();
+  }));
+  for (const json of answers) {
     tokens += Number(json.usage?.input_tokens) || 0;
     cost += Number(json.usage?.cost) || 0;
-    titles.forEach((_, index) => scores.push([json.answers[`doom${index}`].noul, json.answers[`antis${index}`].noul]));
+    scores.push([json.answers.doom0.noul, json.answers.antis0.noul]);
   }
 
   // X = the hide decision is wrong (what the user sees); r = hidden correctly but for the other reason.

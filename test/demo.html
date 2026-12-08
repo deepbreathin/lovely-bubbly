@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lovely Bubbly demo feed</title>
+  <link rel="stylesheet" href="../content.css">
+  <style>
+    body { margin: 0; background: #0e1113; color: #d7dadc; font: 15px/1.4 system-ui, -apple-system, sans-serif; }
+    header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #2a2f33; }
+    header .dot { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #ff9a3c, #ff5a1f); }
+    header b { font-size: 17px; }
+    header small { color: #818384; margin-left: auto; }
+    main { max-width: 720px; margin: 0 auto; padding: 6px 0 20px; }
+    shreddit-post { display: block; padding: 12px 18px; }
+    article + hr { border: 0; border-top: 1px solid #2a2f33; margin: 0 18px; }
+    .meta { color: #818384; font-size: 12px; margin-bottom: 4px; }
+    [slot="title"] { font-size: 17px; font-weight: 600; color: #f2f3f5; }
+    [slot="text-body"] { color: #b7babc; margin-top: 6px; font-size: 14px; }
+    .stats { color: #818384; font-size: 12px; margin-top: 8px; display: flex; gap: 14px; }
+  </style>
+  <script>
+    // Real liquid/d1.2 scores for these posts, one post per request: [negative, smug or about antis].
+    window.demoScores = {
+      "Gemini 4 just topped every benchmark, this is insane": [0.01, 0.05],
+      "Told you so. Every \"AI is a fad\" guy is real quiet now": [0.24, 0.99],
+      "New paper: AI system discovers a novel antibiotic class": [0.00, 0.01],
+      "The AI bubble is about to pop and it's going to be ugly": [0.99, 0.61],
+      "This made me tear up: an AI-tuned exoskeleton helped my dad walk again": [0.01, 0.01],
+      "The anti-AI crowd on Twitter is melting down again lol": [0.11, 0.98],
+      "My weekend project": [0.01, 0.01],
+      "Am I the only one who feels depressed about where AI is taking us?": [0.93, 0.37],
+      "Robotaxis now cover 40% of San Francisco": [0.02, 0.02],
+      "Doomers keep predicting the plateau and it keeps not happening": [0.16, 0.96]
+    };
+    const mode = new URLSearchParams(location.search).get("mode") || "tag";
+    window.demoSettings = { provider: "openrouter", model: "liquid/d1.2", apiKeys: { openrouter: "demo" }, hideMode: mode };
+  </script>
+</head>
+<body>
+  <header><span class="dot"></span><b>r/accelerate</b><small>Hot</small></header>
+  <main id="feed"></main>
+
+  <script>
+    const posts = [
+      ["Gemini 4 just topped every benchmark, this is insane", "", "2.1k", "412"],
+      ["Told you so. Every \"AI is a fad\" guy is real quiet now", "", "640", "188"],
+      ["New paper: AI system discovers a novel antibiotic class", "", "1.8k", "203"],
+      ["The AI bubble is about to pop and it's going to be ugly", "", "312", "540"],
+      ["This made me tear up: an AI-tuned exoskeleton helped my dad walk again", "", "4.4k", "371"],
+      ["The anti-AI crowd on Twitter is melting down again lol", "", "502", "266"],
+      ["My weekend project", "Built a little robot arm with a $40 servo kit and an LLM planner. It folded a towel on the third try and I genuinely yelled.", "988", "97"],
+      ["Am I the only one who feels depressed about where AI is taking us?", "", "141", "322"],
+      ["Robotaxis now cover 40% of San Francisco", "", "1.3k", "158"],
+      ["Doomers keep predicting the plateau and it keeps not happening", "", "733", "219"]
+    ];
+    const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    document.querySelector("#feed").innerHTML = posts.map(([title, body, votes, comments], index) => `
+      <article><shreddit-post id="t3_demo${index}" subreddit-prefixed-name="r/accelerate" permalink="/r/accelerate/comments/demo${index}/x/" post-title="${escape(title)}">
+        <div class="meta">r/accelerate · ${index + 2}h</div>
+        <div slot="title">${escape(title)}</div>
+        ${body ? `<div slot="text-body">${escape(body)}</div>` : ""}
+        <div class="stats"><span>▲ ${votes}</span><span>💬 ${comments}</span></div>
+      </shreddit-post></article><hr>`).join("");
+  </script>
+  <script src="shim.js"></script>
+  <script src="../question.js"></script>
+  <script src="../background.js"></script>
+  <script src="../content.js"></script>
+</body>
+</html>

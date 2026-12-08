@@ -1,13 +1,27 @@
 # Lovely Bubbly
 
-Using the internet doesn't mean you have to soak up the extremes, or other people's
-anger at your enthusiasm. Lovely Bubbly is a small browser extension that keeps
-r/accelerate about excitement and wonder. A cheap AI "decision model" reads each post
-(the title and the start of its text). It hides the negative ones and the smug ones,
-including posts that only exist to dunk on the antis.
+**Never see another doom post or anti-dunk on r/accelerate again.**
 
-It works in **Brave / Chrome** and **Firefox** (desktop and Android). You bring your own
-API key.
+Lovely Bubbly is a tiny browser extension. A cheap AI "decision model" reads every
+post (the title and the start of the text) and quietly removes the negative ones and
+the smug ones, including the posts that only exist to dunk on the antis.
+
+- **Costs almost nothing.** Reading 1,000 posts costs about 1 cent. Put a couple of
+  dollars on an [OpenRouter](https://openrouter.ai/settings/keys) key and it will last
+  ages.
+- **All you need is that key.** Paste it in and you're done.
+- **Your choice of how gone is gone.** Remove flagged posts completely, collapse them to
+  a one-line "hidden" stub, or just tag them in orange so you can check its judgement.
+- **Make it yours.** The rules are a few sentences of plain English. Ask your own AI to
+  change them for any subreddit or pet hate. It's not hard.
+- **It's not perfect.** Now and then a fine post gets caught. That's a trade I'll take
+  to never scroll past a load of crap again.
+
+Works in **Brave / Chrome** and **Firefox** (desktop and Android).
+
+| Tag only mode: what it would hide | Remove mode: what you see |
+| --- | --- |
+| <img src="docs/tagged.png" alt="Feed with flagged posts outlined in orange" width="400"> | <img src="docs/filtered.png" alt="The same feed with flagged posts gone" width="400"> |
 
 ## What gets hidden
 
@@ -46,6 +60,8 @@ was a neutral news title about a survey showing people worry about AI and jobs.
 3. Open the extension, paste your key and save. To see what it *would* hide before
    trusting it, set **Flagged posts** to **Tag only**. Flagged posts then get an
    orange outline instead of disappearing.
+
+   <img src="docs/settings.png" alt="Settings popup" width="320">
 
 **Cost:** about $0.0000125 per post with `d1.2`, so 1,000 posts cost about 1 cent.
 Each post is scored once and then cached.
