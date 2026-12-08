@@ -6,7 +6,7 @@ const MAX_TITLE_CHARS = 300;
 const MAX_CACHE_ENTRIES = 6_000;
 const MAX_RECENT = 25;
 const DEFAULT_DAILY_TOKEN_LIMIT = 100_000;
-const SETTING_KEYS = ["apiKeys", "apiKey", "provider", "model", "enabled", "hideDoom", "hideAntis", "hideThreshold", "hideMode", "subreddits"];
+const SETTING_KEYS = ["apiKeys", "apiKey", "provider", "model", "enabled", "hideDoom", "hideAntis", "hideThreshold", "hideMode", "hideZeroScore", "subreddits"];
 let queue = Promise.resolve();
 let hiddenQueue = Promise.resolve();
 
@@ -57,6 +57,7 @@ function publicSettings(saved) {
     enabled: saved.enabled !== false,
     threshold: clampNumber(saved.hideThreshold, 0.5, 0.99, 0.7),
     hideMode: ["stub", "tag"].includes(saved.hideMode) ? saved.hideMode : "remove",
+    hideZeroScore: saved.hideZeroScore !== false,
     subreddits: parseSubreddits(saved.subreddits),
     provider, model, kinds,
     hasApiKey: Boolean(apiKey)
@@ -186,7 +187,7 @@ async function noteHidden(message) {
     id: String(message.id),
     title: cleanTitle(message.title),
     probability: Number(message.probability),
-    reason: QUESTIONS[message.kind] ? message.kind : "doom",
+    reason: QUESTIONS[message.kind] || message.kind === "score" ? message.kind : "doom",
     url: String(message.url || "")
   };
   const hiddenToday = saved.hiddenToday?.date === todayKey() ? saved.hiddenToday : { date: todayKey(), count: 0 };

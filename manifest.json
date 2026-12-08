@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Lovely Bubbly",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Keeps r/accelerate about excitement and wonder: flags or hides negative and smug posts. Bring your own OpenRouter, TypeSafe or Liquid AI key.",
   "permissions": [
     "storage",

@@ -4,7 +4,7 @@ const { PROVIDERS, QUESTIONS } = DoomQuestion;
 const DEFAULT_LIMIT = 100_000;
 const CUSTOM = "__custom__";
 const $ = (selector) => document.querySelector(selector);
-const KEYS = ["apiKeys", "apiKey", "provider", "model", "enabled", "hideDoom", "hideAntis", "hideThreshold", "hideMode",
+const KEYS = ["apiKeys", "apiKey", "provider", "model", "enabled", "hideDoom", "hideAntis", "hideThreshold", "hideMode", "hideZeroScore",
   "subreddits", "dailyTokenLimit", "dailyUsage", "hiddenToday", "recentHidden"];
 let savedKeys = {};
 
@@ -90,7 +90,8 @@ function showActivity(saved) {
     title.textContent = item.title;
     const reason = document.createElement("small");
     reason.className = "reason";
-    reason.textContent = `${QUESTIONS[item.reason]?.label || "Negative"} · ${Math.round(item.probability * 100)}%`;
+    reason.textContent = item.reason === "score" ? "0 upvotes or fewer"
+      : `${QUESTIONS[item.reason]?.label || "Negative"} · ${Math.round(item.probability * 100)}%`;
     row.append(title, reason);
     list.append(row);
   }
@@ -103,6 +104,7 @@ async function load() {
   $("#enabled").checked = saved.enabled !== false;
   $("#hideDoom").checked = saved.hideDoom !== false;
   $("#hideAntis").checked = saved.hideAntis !== false;
+  $("#hideZeroScore").checked = saved.hideZeroScore !== false;
   $("#provider").replaceChildren(...Object.entries(PROVIDERS).map(([id, provider]) => option(id, provider.label)));
   $("#provider").value = DoomQuestion.defaultProvider(saved);
   showModels(saved.model);
@@ -143,6 +145,7 @@ $("#save").addEventListener("click", async () => {
     enabled: $("#enabled").checked,
     hideDoom: $("#hideDoom").checked,
     hideAntis: $("#hideAntis").checked,
+    hideZeroScore: $("#hideZeroScore").checked,
     provider,
     model,
     apiKeys: savedKeys,
@@ -154,7 +157,7 @@ $("#save").addEventListener("click", async () => {
   await ext.storage.local.remove("apiKey");
   $("#apiKey").value = "";
   await load();
-  say(!$("#hideDoom").checked && !$("#hideAntis").checked ? "Saved. Both reasons are off, so nothing will be hidden." : "Settings saved.");
+  say(!$("#hideDoom").checked && !$("#hideAntis").checked && !$("#hideZeroScore").checked ? "Saved. Every reason is off, so nothing will be hidden." : "Settings saved.");
 });
 
 $("#forgetKey").addEventListener("click", async () => {
