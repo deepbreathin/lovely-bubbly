@@ -17,8 +17,8 @@ the smug ones, including the posts that only exist to dunk on the antis.
 - **It's not perfect.** Now and then a fine post gets caught. That's a trade I'll take
   to never scroll past a load of crap again.
 
-Works in **Brave / Chrome** and **Firefox** (desktop and Android).
-
+Works in **Brave / Chrome** and isn't live for **Firefox** (desktop and Android).  Will make an android version and update if people are interested but also I think people will make their own versions to their taste. If anyone see's this! :D 
+ 
 | Tag only mode: what it would hide | Remove mode: what you see |
 | --- | --- |
 | <img src="docs/tagged.png" alt="Feed with flagged posts outlined in orange" width="400"> | <img src="docs/filtered.png" alt="The same feed with flagged posts gone" width="400"> |
