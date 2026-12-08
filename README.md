@@ -34,7 +34,7 @@ was a neutral news title about a survey showing people worry about AI and jobs.
 
 1. Get an [OpenRouter](https://openrouter.ai/settings/keys) key and add a few dollars
    of credit. This is the default provider; TypeSafe and Liquid AI keys work too.
-2. Download the latest build from [Releases](../../releases).
+2. Download the latest build from [Releases](https://github.com/deepbreathin/lovely-bubbly/releases/latest).
    - **Brave / Chrome:** unzip the `-chromium.zip`. Open `brave://extensions` (or
      `chrome://extensions`), turn on Developer mode, click **Load unpacked**, and pick
      the unzipped folder.
