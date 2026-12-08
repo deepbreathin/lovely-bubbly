@@ -117,8 +117,8 @@ Rewrite these to filter anything else. They are the whole "brain" of the extensi
 
 ### Zero-upvote rule (no AI)
 
-A third setting, on by default: hide any post whose score is 0 or less, without calling
-the model. Read the score from the `score` attribute on `shreddit-post`, or `data-score`
+A third setting, on by default: hide any post whose score is 0 or less, on every subreddit (not only the
+chosen ones), without calling the model. Read the score from the `score` attribute on `shreddit-post`, or `data-score`
 on old Reddit, and skip it if it's missing. Watch those attributes too, because a post
 voted back above 0 should reappear. The reason shown is "0 upvotes or fewer", with no
 percentage.

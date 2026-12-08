@@ -63,7 +63,7 @@
   function findPosts() {
     return Array.from(document.querySelectorAll("shreddit-post, .thing.link"))
       .map(readPost)
-      .filter((post) => post.id && post.title && settings.subreddits.includes(post.subreddit) && !isOpenedPost(post));
+      .filter((post) => post.id && post.title && !isOpenedPost(post)); // every subreddit; the AI only judges the chosen ones
   }
 
   function neighbourDivider(container) {
@@ -179,6 +179,7 @@
         continue;
       }
       if (scoreHidden.delete(post.id)) unmark(post); // voted back up, or rule turned off
+      if (!settings.subreddits.includes(post.subreddit)) continue;
       if (decisions.has(post.id) && strongest(decisions.get(post.id))) apply(post);
       else if (settings.enabled && settings.hasApiKey && !queued.has(post.id)) {
         queued.add(post.id);

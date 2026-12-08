@@ -14,8 +14,8 @@ the smug ones, including the posts that only exist to dunk on the antis.
   a one-line "hidden" stub, or just tag them in orange so you can check its judgement.
 - **Make it yours.** The rules are a few sentences of plain English. Ask your own AI to
   change them for any subreddit or pet hate. It's not hard.
-- **Downvoted posts go too.** Anything at 0 upvotes or fewer is hidden for free,
-  without asking the AI. Untick it if you'd rather see them.
+- **Downvoted posts go too, everywhere on Reddit.** Anything at 0 upvotes or fewer is
+  hidden for free, on any subreddit, without asking the AI. Untick it if you'd rather see them.
 - **It's not perfect.** Now and then a fine post gets caught. That's a trade I'll take
   to never scroll past a load of crap again.
 
